@@ -48,6 +48,7 @@ jobs:
         run: cargo build --release --locked -p fontes-data-pipeline
       - name: Compile the complete default free-resource package
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           FONTES_BUILDER_COMMIT: ${{ github.sha }}
           FONTES_REPOSITORY: ${{ github.repository }}
         run: |
